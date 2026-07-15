@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A polished frontend client for the Octo Program Designer coding challenge." />
+  <title>Octo Program Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Octo Program Designer">
+        <span class="brand-mark">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span class="brand-copy">
+          <strong>octo</strong>
+          <small>program designer</small>
+        </span>
+      </a>
+
+      <nav class="nav">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">⌂</span><span>Overview</span>
+        </button>
+        <button class="nav-item" data-view="builder">
+          <span class="nav-icon">◇</span><span>Program Builder</span>
+        </button>
+        <button class="nav-item" data-view="validation">
+          <span class="nav-icon">✓</span><span>Validation Lab</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="connection-card">
+          <div class="connection-row">
+            <span class="status-dot" id="connectionDot"></span>
+            <div>
+              <strong>API connection</strong>
+              <small id="connectionText">Ready to connect</small>
+            </div>
+          </div>
+          <button class="text-button" id="openSettings">Configure endpoint</button>
+        </div>
+        <div class="profile">
+          <div class="avatar">EH</div>
+          <div><strong>Esraa Hamada</strong><small>Full Stack Developer</small></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
+        <div>
+          <p class="eyebrow" id="pageEyebrow">PROGRAM DESIGNER</p>
+          <h1 id="pageTitle">Build learning paths with confidence.</h1>
+        </div>
+        <div class="top-actions">
+          <button class="button button-ghost" id="loadProgramBtn">Load by ID</button>
+          <button class="button button-primary" id="newProgramBtn">＋ New program</button>
+        </div>
+      </header>
+
+      <section class="view active" id="dashboardView">
+        <div class="hero-grid">
+          <article class="hero-card">
+            <div>
+              <span class="pill">Education architecture, made visual</span>
+              <h2>Design recursive programs. Validate every dependency.</h2>
+              <p>Create nested learning structures, model choice paths, and detect impossible or potentially unreachable prerequisites before they affect participants.</p>
+              <div class="hero-actions">
+                <button class="button button-light" id="heroCreateBtn">Create a program</button>
+                <button class="button button-hero-ghost" id="heroSampleBtn">Load CS sample</button>
+              </div>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+              <div class="orb orb-one"></div>
+              <div class="orb orb-two"></div>
+              <div class="mini-tree">
+                <div class="mini-node root">Computer Science</div>
+                <div class="mini-line"></div>
+                <div class="mini-row">
+                  <div class="mini-node">Foundations</div>
+                  <div class="mini-node accent">Major · 1 of 3</div>
+                  <div class="mini-node">Capstone</div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="quick-card">
+            <div class="section-label">QUICK START</div>
+            <h3>Connect to your .NET API</h3>
+            <p>The client uses the three required challenge endpoints directly.</p>
+            <label class="field-label" for="quickApiUrl">API base URL</label>
+            <div class="inline-input">
+              <input id="quickApiUrl" value="https://localhost:7010" />
+              <button class="icon-button" id="quickSaveApi" title="Save endpoint">→</button>
+            </div>
+            <div class="endpoint-list">
+              <span><b>POST</b> /api/Programs</span>
+              <span><b>GET</b> /api/Programs/{id}</span>
+              <span><b>POST</b> /api/Programs/{id}/validate</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="metrics">
+          <article class="metric-card">
+            <span class="metric-icon">◇</span>
+            <div><small>Current program</small><strong id="metricProgram">Not created</strong></div>
+          </article>
+          <article class="metric-card">
+            <span class="metric-icon">⌘</span>
+            <div><small>Nodes in structure</small><strong id="metricNodes">0</strong></div>
+          </article>
+          <article class="metric-card">
+            <span class="metric-icon">✓</span>
+            <div><small>Validation status</small><strong id="metricValidation">Not checked</strong></div>
+          </article>
+          <article class="metric-card">
+            <span class="metric-icon">⚑</span>
+            <div><small>Warnings</small><strong id="metricWarnings">0</strong></div>
+          </article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel">
+            <div class="panel-head">
+              <div><span class="section-label">WORKSPACE</span><h3>Current program</h3></div>
+              <button class="text-button" data-view-target="builder">Open builder →</button>
+            </div>
+            <div id="dashboardProgramEmpty" class="empty-state">
+              <div class="empty-icon">◇</div>
+              <h4>No program in your workspace yet</h4>
+              <p>Start from the Computer Science scenario or create your own recursive program structure.</p>
+              <button class="button button-secondary" id="emptySampleBtn">Use sample structure</button>
+            </div>
+            <div id="dashboardProgramSummary" class="program-summary hidden"></div>
+          </article>
+
+          <article class="panel insight-panel">
+            <div class="panel-head">
+              <div><span class="section-label">VALIDATION MODEL</span><h3>What the engine protects</h3></div>
+            </div>
+            <div class="insight-list">
+              <div><span class="insight-number">01</span><div><strong>Impossible prerequisites</strong><p>Self references, descendants, later nodes, and dependency cycles.</p></div></div>
+              <div><span class="insight-number">02</span><div><strong>Reachability risks</strong><p>Dependencies hidden inside optional choice paths are surfaced as warnings.</p></div></div>
+              <div><span class="insight-number">03</span><div><strong>Recursive structures</strong><p>Groups can contain steps or other groups to any depth.</p></div></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="builderView">
+        <div class="builder-layout">
+          <article class="panel builder-panel">
+            <div class="panel-head builder-head">
+              <div>
+                <span class="section-label">STRUCTURE EDITOR</span>
+                <h3 id="builderProgramName">Untitled program</h3>
+              </div>
+              <div class="builder-actions">
+                <button class="button button-ghost" id="resetSampleBtn">Load sample</button>
+                <button class="button button-primary" id="createApiBtn">Create via API</button>
+              </div>
+            </div>
+            <div class="program-name-row">
+              <label>
+                <span>Program name</span>
+                <input id="programNameInput" value="Computer Science" />
+              </label>
+              <div class="id-chip" id="currentProgramId">Not created yet</div>
+            </div>
+            <div class="tree-toolbar">
+              <span>Program structure</span>
+              <div>
+                <button class="small-button" id="expandAllBtn">Expand all</button>
+                <button class="small-button" id="collapseAllBtn">Collapse all</button>
+              </div>
+            </div>
+            <div class="tree-canvas" id="treeCanvas"></div>
+          </article>
+
+          <aside class="panel inspector-panel">
+            <div class="panel-head">
+              <div><span class="section-label">INSPECTOR</span><h3>Node details</h3></div>
+            </div>
+            <div id="inspectorEmpty" class="inspector-empty">
+              <div class="empty-icon small">↖</div>
+              <p>Select a node to edit its properties.</p>
+            </div>
+            <form id="inspectorForm" class="inspector-form hidden">
+              <input type="hidden" id="nodePathInput" />
+              <label><span>Name</span><input id="nodeNameInput" required /></label>
+              <label><span>Node type</span><input id="nodeTypeInput" disabled /></label>
+              <label id="stepTypeField"><span>Step type</span><input id="stepTypeInput" /></label>
+              <label id="ruleField"><span>Group rule</span>
+                <select id="ruleInput"><option value="InOrder">In order</option><option value="Choice">Choice</option></select>
+              </label>
+              <label id="requiredCountField"><span>Required count</span><input id="requiredCountInput" type="number" min="1" /></label>
+              <label><span>Prerequisite ID</span><input id="prerequisiteInput" placeholder="Optional GUID" /></label>
+              <div class="inspector-actions">
+                <button type="submit" class="button button-primary">Save changes</button>
+                <button type="button" class="button button-danger-ghost" id="deleteNodeBtn">Delete node</button>
+              </div>
+            </form>
+            <div id="groupAddActions" class="add-actions hidden">
+              <span>Add inside selected group</span>
+              <div>
+                <button class="button button-secondary" id="addStepBtn">＋ Step</button>
+                <button class="button button-secondary" id="addGroupBtn">＋ Group</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="validationView">
+        <div class="validation-grid">
+          <article class="panel validation-main">
+            <div class="panel-head">
+              <div><span class="section-label">VALIDATION LAB</span><h3>Check program integrity</h3></div>
+              <button class="button button-primary" id="validateBtn">Run validation</button>
+            </div>
+            <div id="validationHero" class="validation-hero neutral">
+              <div class="validation-symbol">?</div>
+              <div><span>STATUS</span><h2>Ready when you are</h2><p>Create or load a program, then run the validation engine.</p></div>
+            </div>
+            <div class="results-grid">
+              <div class="result-column">
+                <div class="result-title"><span class="result-dot error"></span><strong>Impossible prerequisites</strong><span class="count-badge" id="errorCount">0</span></div>
+                <div id="errorList" class="result-list"><p class="muted">No validation run yet.</p></div>
+              </div>
+              <div class="result-column">
+                <div class="result-title"><span class="result-dot warning"></span><strong>Reachability warnings</strong><span class="count-badge" id="warningCount">0</span></div>
+                <div id="warningList" class="result-list"><p class="muted">No validation run yet.</p></div>
+              </div>
+            </div>
+          </article>
+
+          <aside class="panel request-panel">
+            <div class="panel-head"><div><span class="section-label">API ACTIVITY</span><h3>Last request</h3></div></div>
+            <div class="request-meta">
+              <span class="method-badge" id="lastMethod">—</span>
+              <code id="lastEndpoint">No request yet</code>
+            </div>
+            <pre id="lastResponse">Responses from your API will appear here.</pre>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="settingsModal">
+    <div class="modal">
+      <div class="modal-head"><div><span class="section-label">CONNECTION</span><h3>API settings</h3></div><button class="close-button" data-close-modal>×</button></div>
+      <label class="modal-field"><span>API base URL</span><input id="apiUrlInput" value="https://localhost:7010" /></label>
+      <p class="modal-note">If the browser blocks requests, enable CORS in the .NET API and trust the local HTTPS development certificate.</p>
+      <div class="modal-actions"><button class="button button-ghost" data-close-modal>Cancel</button><button class="button button-primary" id="saveApiUrl">Save endpoint</button></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="loadModal">
+    <div class="modal">
+      <div class="modal-head"><div><span class="section-label">LOAD PROGRAM</span><h3>Open an existing program</h3></div><button class="close-button" data-close-modal>×</button></div>
+      <label class="modal-field"><span>Program ID</span><input id="loadProgramId" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" /></label>
+      <div class="modal-actions"><button class="button button-ghost" data-close-modal>Cancel</button><button class="button button-primary" id="confirmLoadBtn">Load program</button></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="app.js"></script>
+</body>
+</html>

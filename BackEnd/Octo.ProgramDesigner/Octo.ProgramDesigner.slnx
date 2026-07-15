@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Octo.ProgramDesigner.API/Octo.ProgramDesigner.API.csproj" />
+  <Project Path="Octo.ProgramDesigner.Tests/Octo.ProgramDesigner.Tests.csproj" />
+</Solution>
